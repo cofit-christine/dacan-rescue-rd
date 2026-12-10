@@ -153,7 +153,7 @@
     .crack .how{display:block}
     .mech-btn{display:inline-block;margin-top:8px;font:inherit;font-size:14px;font-weight:800;color:var(--red);background:var(--cream);border:1.5px solid var(--red);border-radius:999px;padding:4px 12px;cursor:pointer}
     .mech-btn:active{transform:scale(.96)}
-    .mech{margin-top:10px;display:grid;gap:10px}
+    .mech{margin-top:8px;display:grid;gap:10px}
     .mflow{background:var(--cream);border-radius:12px;padding:10px 12px 12px}
     .mhead{font-weight:900;color:var(--red-deep);font-size:15px;margin-bottom:6px}
     .ms{position:relative;margin-left:14px;padding:6px 10px;border-radius:10px;background:#fff;border:1px solid #ecd9bf;font-size:14px;line-height:1.5;opacity:0;transform:translateY(6px);animation:msIn .35s ease-out forwards;animation-delay:var(--d)}
@@ -363,7 +363,7 @@ document.getElementById('scenes').addEventListener('click', e=>{
   box.classList.remove('show'); void box.offsetWidth;
   const keys = PROD_KEYS(prod);
   box.innerHTML = `<span class="who">🎒 這時候派上場</span><span class="prod">${prod}</span><span class="how">${how}</span>`
-    + (keys.length ? `<button type="button" class="mech-btn" aria-expanded="false">🔬 看成分怎麼作用</button><div class="mech" hidden>${keys.map(mechHTML).join('')}</div>` : '')
+    + (keys.length ? `<div class="mech">${keys.map(mechHTML).join('')}</div>` : '')
     + (all ? `<span class="ok">🎉 3 個難題都有對應的幫手了，這組就是為這個局準備的！</span>` : '');
   box.classList.add('show');
   burst(b, all ? ['🎉','✨','💪','⭐','🎊'] : [ic,'✨']);
@@ -377,13 +377,6 @@ function mechHTML(k){
     + step('feel',`<b>✨ 帶來</b>${d.feel.map(f=>`<span>${f}</span>`).join('')}`)
     + `</div>`;
 }
-document.getElementById('scenes').addEventListener('click', e=>{
-  const mb = e.target.closest('.mech-btn'); if(!mb) return;
-  const m = mb.nextElementSibling, open = m.hidden;
-  m.hidden = !open; mb.setAttribute('aria-expanded', open);
-  mb.textContent = open ? '🔬 收起成分' : '🔬 看成分怎麼作用';
-  if(open){ m.querySelectorAll('.ms').forEach(x=>{x.style.animation='none'; void x.offsetWidth; x.style.animation='';}); }
-});
 function burst(el, set){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const r = el.getBoundingClientRect(), n = set.length>2 ? 10 : 4;
