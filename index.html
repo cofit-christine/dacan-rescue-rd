@@ -151,6 +151,25 @@
     .crack .who{display:block;font-size:13px;font-weight:800;color:var(--muted)}
     .crack .prod{display:inline-block;margin:3px 0 4px;background:var(--red);color:var(--cream);font-weight:900;font-size:15.5px;padding:2px 10px;border-radius:8px}
     .crack .how{display:block}
+    .mech-btn{display:inline-block;margin-top:8px;font:inherit;font-size:14px;font-weight:800;color:var(--red);background:var(--cream);border:1.5px solid var(--red);border-radius:999px;padding:4px 12px;cursor:pointer}
+    .mech-btn:active{transform:scale(.96)}
+    .mech{margin-top:10px;display:grid;gap:10px}
+    .mflow{background:var(--cream);border-radius:12px;padding:10px 12px 12px}
+    .mhead{font-weight:900;color:var(--red-deep);font-size:15px;margin-bottom:6px}
+    .ms{position:relative;margin-left:14px;padding:6px 10px;border-radius:10px;background:#fff;border:1px solid #ecd9bf;font-size:14px;line-height:1.5;opacity:0;transform:translateY(6px);animation:msIn .35s ease-out forwards;animation-delay:var(--d)}
+    .ms+.ms{margin-top:14px}
+    .ms+.ms::before{content:'';position:absolute;left:-10px;top:-15px;width:2px;height:18px;background:var(--gold-deep)}
+    .ms+.ms::after{content:'';position:absolute;left:-12px;top:-15px;width:6px;height:6px;border-radius:50%;background:var(--red);animation:drop .9s ease-in-out infinite;animation-delay:var(--d)}
+    .ms em{font-style:normal;display:inline-block;font-weight:900;color:var(--cream);background:var(--gold-deep);border-radius:6px;padding:0 7px;margin-right:6px;font-size:13px}
+    .ms.eat{background:var(--cream-2);font-weight:800}
+    .ms.feel{background:var(--red);color:var(--cream);border-color:var(--red)}
+    .fit .t .ms b{color:inherit;font-size:14px;font-weight:900}
+    .ms.feel b{margin-right:4px;display:block}
+    .ms.feel span{display:inline-block;background:var(--gold);color:var(--red-deep);font-weight:900;border-radius:999px;padding:1px 9px;margin:3px 4px 0 0;font-size:13.5px}
+    @keyframes msIn{to{opacity:1;transform:none}}
+    @keyframes drop{0%{transform:translateY(0);opacity:0}30%{opacity:1}100%{transform:translateY(12px);opacity:0}}
+    .mech .note{font-size:12px;color:var(--muted)}
+    @media (prefers-reduced-motion:reduce){.ms{animation:none;opacity:1;transform:none}.ms+.ms::after{display:none}}
     .crack .ok{display:block;margin-top:6px;font-weight:900;color:var(--gold-deep)}
     @keyframes pop{from{opacity:0;transform:translateY(-4px) scale(.97)}to{opacity:1;transform:none}}
     .burst{position:fixed;pointer-events:none;font-size:20px;z-index:9;animation:fly .9s ease-out forwards}
@@ -266,6 +285,32 @@ const SCENES = [
     fit:['cny','cnyfam'], fitText:'營養師推薦選<br><b>年節組</b>；全家一起用選 <b>年節家庭組</b>' },
 ];
 
+/* 成分怎麼作用（資料來源：官網商品頁；「帶來」只用法規可用詞句，改之前請先確認） */
+const INGR = {
+  '大餐救援包': { ic:'🧧', groups:[
+      ['閃濺 PLUS','紫茶萃取・非洲芒果籽・白腎豆萃取'],
+      ['順酵','LAB2PRO 益生菌・玉米可溶性纖維・益菌質'],
+      ['燃纖萃','黃燈籠辣椒萃取・血橙萃取'],
+      ['氧妍萃','余甘子・維生素 C・酵母硒']],
+    feel:['幫助消化','使排便順暢','促進新陳代謝'] },
+  '甲殼素': { ic:'🦐', groups:[
+      ['主成分','LipoSan Ultra® 專利甲殼素 800mg'],
+      ['膳食纖維','洋車前子'],
+      ['礦物質','酵母鉻']],
+    feel:['鉻：維持醣類正常代謝','膳食纖維：增加飽足感'] },
+  '苦瓜': { ic:'🥒', groups:[
+      ['主成分','GLYCOSTAT® 專利山苦瓜萃取 1000mg'],
+      ['協同成分','Cinnulin PF® 肉桂萃取・日本 SM-P 桑葉粉'],
+      ['礦物質','有機螯合 鋅・鉻']],
+    feel:['鉻：維持醣類正常代謝','鋅：胰島素及多種酵素的成分'] },
+  '薑黃': { ic:'🫚', groups:[
+      ['主成分','95% 高純度薑黃素'],
+      ['搭配','BioPerine® 胡椒鹼'],
+      ['增量添加','日本專利發酵黑生薑']],
+    feel:['促進新陳代謝','調整體質'] },
+};
+const PROD_KEYS = p => p==='年節家庭組' ? ['大餐救援包'] : Object.keys(INGR).filter(k=>p.includes(k));
+
 /* 勾選的飯局 → 歸到哪個情境 */
 const MEALS = [
   {t:'聖誕・跨年聚餐', s:'朋友、姐妹聚', k:'party'},
@@ -316,9 +361,28 @@ document.getElementById('scenes').addEventListener('click', e=>{
   const [ic,t,prod,how] = sc.pains[+b.dataset.n];
   const all = wrap.querySelectorAll('button.pain.done').length === sc.pains.length;
   box.classList.remove('show'); void box.offsetWidth;
-  box.innerHTML = `<span class="who">🎒 這時候派上場</span><span class="prod">${prod}</span><span class="how">${how}</span>` + (all ? `<span class="ok">🎉 3 個難題都有對應的幫手了，這組就是為這個局準備的！</span>` : '');
+  const keys = PROD_KEYS(prod);
+  box.innerHTML = `<span class="who">🎒 這時候派上場</span><span class="prod">${prod}</span><span class="how">${how}</span>`
+    + (keys.length ? `<button type="button" class="mech-btn" aria-expanded="false">🔬 看成分怎麼作用</button><div class="mech" hidden>${keys.map(mechHTML).join('')}</div>` : '')
+    + (all ? `<span class="ok">🎉 3 個難題都有對應的幫手了，這組就是為這個局準備的！</span>` : '');
   box.classList.add('show');
   burst(b, all ? ['🎉','✨','💪','⭐','🎊'] : [ic,'✨']);
+});
+function mechHTML(k){
+  const d = INGR[k]; let n = 0;
+  const step = (cls, inner) => `<div class="ms ${cls}" style="--d:${(n++)*0.28}s">${inner}</div>`;
+  return `<div class="mflow"><div class="mhead">${d.ic} ${k}</div>`
+    + step('eat','<b>🍽️ 吃進去</b>')
+    + d.groups.map(([g,t])=>step('ing',`<em>${g}</em>${t}`)).join('')
+    + step('feel',`<b>✨ 帶來</b>${d.feel.map(f=>`<span>${f}</span>`).join('')}`)
+    + `</div>`;
+}
+document.getElementById('scenes').addEventListener('click', e=>{
+  const mb = e.target.closest('.mech-btn'); if(!mb) return;
+  const m = mb.nextElementSibling, open = m.hidden;
+  m.hidden = !open; mb.setAttribute('aria-expanded', open);
+  mb.textContent = open ? '🔬 收起成分' : '🔬 看成分怎麼作用';
+  if(open){ m.querySelectorAll('.ms').forEach(x=>{x.style.animation='none'; void x.offsetWidth; x.style.animation='';}); }
 });
 function burst(el, set){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
