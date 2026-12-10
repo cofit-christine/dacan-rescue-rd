@@ -148,7 +148,9 @@
     @keyframes nudge{0%,100%{box-shadow:0 0 0 0 rgba(217,154,18,.6)}50%{box-shadow:0 0 0 6px rgba(217,154,18,0)}}
     .crack{display:none;margin-top:8px;background:#fff;border:1.5px solid var(--gold);border-radius:12px;padding:9px 12px;font-size:15.5px;line-height:1.6;color:var(--ink);position:relative;animation:pop .28s ease-out}
     .crack.show{display:block}
-    .crack b{color:var(--red)}
+    .crack .who{display:block;font-size:13px;font-weight:800;color:var(--muted)}
+    .crack .prod{display:inline-block;margin:3px 0 4px;background:var(--red);color:var(--cream);font-weight:900;font-size:15.5px;padding:2px 10px;border-radius:8px}
+    .crack .how{display:block}
     .crack .ok{display:block;margin-top:6px;font-weight:900;color:var(--gold-deep)}
     @keyframes pop{from{opacity:0;transform:translateY(-4px) scale(.97)}to{opacity:1;transform:none}}
     .burst{position:fixed;pointer-events:none;font-size:20px;z-index:9;animation:fly .9s ease-out forwards}
@@ -159,6 +161,8 @@
       .scene h3{font-size:20.5px}
       .scene .story{font-size:16.5px}
       .pains .lb{flex-basis:100%}
+      .fit{flex-wrap:wrap}
+      .fit .t{flex-basis:100%}
       .pain{font-size:13.5px;padding:3px 9px 3px 7px}
     }
   </style>
@@ -240,22 +244,26 @@ const SCENES = [
     quote:'「好久不見，一定要約！」',
     story:'姐妹聚、同學會、跨年火鍋，一桌菜大家邊聊邊夾，聊得越開心，越不知道自己吃了多少。',
     tips:['赴約前那一餐別空腹，也別刻意不吃','用小碗先把自己的份量裝好','火鍋選清湯，沾醬少放一點'],
-    pains:[['🍲','合菜火鍋邊聊邊夾','先用小碗把自己的份量裝好，聊天時把筷子放下。'],['🍰','甜點續攤','甜點挑一樣就好，跟朋友分著吃，吃得到味道就滿足。'],['📅','一週好幾攤','兩攤中間的那幾餐吃清淡一點，多喝水，把節奏拉回來。']], fit:['party'], fitText:'營養師推薦選<br><b>常聚餐組</b>　大餐救援包＋甲殼素' },
+    pains:[['🍲','合菜火鍋邊聊邊夾','甲殼素','油膩合菜、火鍋的聚餐日，跟大餐救援包一起帶出門，當聚餐常備。'],['🍰','甜點續攤','大餐救援包','下午茶、甜點蛋糕這類豐盛的一餐，餐前或餐後 30 分鐘內順手來一包。'],['📅','一週好幾攤','大餐救援包','平常一天 1 包，攤數多的日子一天最多 2 包。包包先放兩包，臨時被約也不怕忘。']],
+    fit:['party'], fitText:'營養師推薦選<br><b>常聚餐組</b>　大餐救援包＋甲殼素' },
   { k:'out', when:'年底衝刺', title:'外食族｜忙到只能隨便吃',
     quote:'「午餐便當、晚餐超商，宵夜鹹酥雞。」',
     story:'結案、盤點、跑年終，三餐都在外面解決。等回過神，才發現已經好幾天沒好好吃一盤菜。',
     tips:['便當配菜挑三樣以上蔬菜','主菜選滷、蒸、烤，少點炸物','超商多加一份蔬菜或無糖豆漿'],
-    pains:[['🍱','蔬菜吃太少','便當配菜挑三樣以上蔬菜，超商多加一份沙拉或燙青菜。'],['🍟','炸物、重口味','主菜選滷、蒸、烤，醬汁不要淋滿飯。'],['⏰','三餐不定時','包包放一瓶無糖豆漿，別讓自己餓過頭再一口氣吃很多。']], fit:['out'], fitText:'營養師推薦選<br><b>外食族組</b>　大餐救援包＋苦瓜' },
+    pains:[['🍱','蔬菜吃太少','苦瓜','外食族的日常營養補給，每天固定補充，跟著三餐養成習慣。'],['🍟','炸物、重口味','大餐救援包','便當、炸物這類比較豐盛的一餐，餐後 30 分鐘內來一包。'],['⏰','三餐不定時','大餐救援包','放一盒在公司抽屜，外食時隨手就有，幫你維持排便順暢的節奏。']],
+    fit:['out'], fitText:'營養師推薦選<br><b>外食族組</b>　大餐救援包＋苦瓜' },
   { k:'biz', when:'尾牙・春酒', title:'應酬｜敬酒一輪接一輪',
     quote:'「來，這杯一定要乾！」',
     story:'尾牙、春酒、客戶飯局一場接一場，熱炒配啤酒，回到家都過了午夜，隔天還要準時上班。',
     tips:['喝酒前先吃點東西墊胃','酒和水交替著喝','熱炒優先選清炒、少選三杯和炸物'],
-    pains:[['🍺','酒一輪接一輪','喝酒前先吃點東西墊胃，酒和水交替著喝。'],['🔥','熱炒重油重鹹','先點清炒、清蒸，三杯和炸物少夾幾口。'],['🌙','散場已過午夜','回家多喝杯水，隔天早餐照常吃，不要直接跳過。']], fit:['biz'], fitText:'營養師推薦選<br><b>應酬組</b>　大餐救援包＋薑黃' },
+    pains:[['🍺','酒一輪接一輪','薑黃','應酬季的日常保養，每天固定補充，健康維持從平常做起。'],['🔥','熱炒重油重鹹','大餐救援包','熱炒、合菜這一餐，開動前或飯後 30 分鐘內來一包。'],['🌙','散場已過午夜','大餐救援包','前一晚記得吃，隔天較快回到平常步調。中、晚餐都是大餐，一天 2 包就好。']],
+    fit:['biz'], fitText:'營養師推薦選<br><b>應酬組</b>　大餐救援包＋薑黃' },
   { k:'cny', when:'除夕～初五', title:'年節｜從圍爐吃到開工',
     quote:'「多吃一點，難得回來！」',
     story:'除夕圍爐、初二回娘家、拜年走春，年菜一道比一道豐盛，客廳桌上的糖果瓜子永遠補不完。',
     tips:['年菜照「水、肉、菜、飯、果」的順序夾，肉選不帶皮的','零食倒在小碟子，不整包拿','每天找時間出門走一走'],
-    pains:[['🍖','年菜大魚大肉','照「水、肉、菜、飯、果」的順序夾，肉選不帶皮的。'],['🍬','零食瓜子不離手','零食倒在小碟子裡，吃完就不再補，不整包拿。'],['👨‍👩‍👧','全家連吃好幾天','飯後全家一起出門走一走，拜年順便走春。']], fit:['cny','cnyfam'], fitText:'營養師推薦選<br><b>年節組</b>；全家一起用選 <b>年節家庭組</b>' },
+    pains:[['🍖','年菜大魚大肉','大餐救援包＋甲殼素','圍爐這餐兩樣一起備著，大餐救援包餐前或餐後 30 分鐘內吃一包。'],['🍬','零食瓜子不離手','苦瓜','年節期間的日常營養補給，每天固定補充，作息亂了也有個固定習慣。'],['👨‍👩‍👧','全家連吃好幾天','年節家庭組','4 盒大餐救援包全家分著吃，一人一天 1～2 包，連吃好幾天也夠用。']],
+    fit:['cny','cnyfam'], fitText:'營養師推薦選<br><b>年節組</b>；全家一起用選 <b>年節家庭組</b>' },
 ];
 
 /* 勾選的飯局 → 歸到哪個情境 */
@@ -290,7 +298,7 @@ document.getElementById('scenes').innerHTML = SCENES.map(s=>`
     <div class="body">
       <div class="story"><q>${s.quote.replace(/[「」]/g,'')}</q>${s.story}</div>
       <div class="tips"><h4>營養師小叮嚀</h4><ul>${s.tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>
-      <div class="fit">${s.fit.map(id=>`<img src="${byId(id).img}" alt="${byId(id).name}">`).join('')}<div class="t">${s.fitText}<div class="pains hint"><span class="lb">這個局的難題・點點看怎麼破解 👆</span>${s.pains.map(([i,t],n)=>`<button type="button" class="pain" data-n="${n}" aria-expanded="false"><i>${i}</i>${t}</button>`).join('')}</div><div class="crack" aria-live="polite"></div></div></div>
+      <div class="fit">${s.fit.map(id=>`<img src="${byId(id).img}" alt="${byId(id).name}">`).join('')}<div class="t">${s.fitText}<div class="pains hint"><span class="lb">這個局的難題・點點看產品怎麼幫 👆</span>${s.pains.map(([i,t],n)=>`<button type="button" class="pain" data-n="${n}" aria-expanded="false"><i>${i}</i>${t}</button>`).join('')}</div><div class="crack" aria-live="polite"></div></div></div>
     </div>
   </article>`).join('');
 
@@ -305,10 +313,10 @@ document.getElementById('scenes').addEventListener('click', e=>{
   wrap.querySelectorAll('button.pain').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-expanded','false')});
   if(wasOn){ box.classList.remove('show'); return; }
   b.classList.add('on','done'); b.setAttribute('aria-expanded','true');
-  const [ic,t,tip] = sc.pains[+b.dataset.n];
+  const [ic,t,prod,how] = sc.pains[+b.dataset.n];
   const all = wrap.querySelectorAll('button.pain.done').length === sc.pains.length;
   box.classList.remove('show'); void box.offsetWidth;
-  box.innerHTML = `💡 <b>營養師破解：</b>${tip}` + (all ? `<span class="ok">🎉 這局的 ${sc.pains.length} 個難題，你都知道怎麼應對了！</span>` : '');
+  box.innerHTML = `<span class="who">🎒 這時候派上場</span><span class="prod">${prod}</span><span class="how">${how}</span>` + (all ? `<span class="ok">🎉 3 個難題都有對應的幫手了，這組就是為這個局準備的！</span>` : '');
   box.classList.add('show');
   burst(b, all ? ['🎉','✨','💪','⭐','🎊'] : [ic,'✨']);
 });
