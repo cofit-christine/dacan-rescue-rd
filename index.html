@@ -128,16 +128,22 @@
     .tips h4{font-size:16px;color:var(--red);font-weight:900;margin-bottom:6px}
     .tips li{font-size:16px;line-height:1.65;margin-left:18px}
     .tips li+li{margin-top:4px}
-    .fit{grid-column:1 / -1;display:flex;align-items:center;gap:12px;border-top:1px solid #ecd9bf;padding-top:14px}
+    .fit{grid-column:1 / -1;display:flex;align-items:flex-start;gap:12px;border-top:1px solid #ecd9bf;padding-top:14px}
     .fit img{width:64px;height:64px;border-radius:8px;flex:none}
     .fit .t{flex:1;font-size:16px;line-height:1.55;color:var(--muted)}
     .fit .t b{font-size:19.5px}
     .fit .t b{color:var(--red);font-size:18.5px}
+    .pains{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+    .pains .lb{font-size:13.5px;font-weight:800;color:var(--muted);margin-right:2px}
+    .pain{display:inline-flex;align-items:center;gap:5px;background:var(--cream-2);color:var(--red-deep);border:1px solid #ecc98f;border-radius:999px;padding:3px 11px 3px 8px;font-size:14.5px;font-weight:800;line-height:1.4}
+    .pain i{font-style:normal;font-size:16px}
         @media (max-width:560px){
       .scenes>h2{font-size:24px}
       .scene .body{grid-template-columns:1fr;gap:12px;padding:14px}
       .scene h3{font-size:20.5px}
       .scene .story{font-size:16.5px}
+      .pains .lb{flex-basis:100%}
+      .pain{font-size:13.5px;padding:3px 9px 3px 7px}
     }
   </style>
   <section class="scenes">
@@ -218,22 +224,22 @@ const SCENES = [
     quote:'「好久不見，一定要約！」',
     story:'姐妹聚、同學會、跨年火鍋，一桌菜大家邊聊邊夾，聊得越開心，越不知道自己吃了多少。',
     tips:['赴約前那一餐別空腹，也別刻意不吃','用小碗先把自己的份量裝好','火鍋選清湯，沾醬少放一點'],
-    fit:['party'], fitText:'營養師推薦選<br><b>常聚餐組</b>　大餐救援包＋甲殼素' },
+    pains:[['🍲','合菜火鍋邊聊邊夾'],['🍰','甜點續攤'],['📅','一週好幾攤']], fit:['party'], fitText:'營養師推薦選<br><b>常聚餐組</b>　大餐救援包＋甲殼素' },
   { k:'out', when:'年底衝刺', title:'外食族｜忙到只能隨便吃',
     quote:'「午餐便當、晚餐超商，宵夜鹹酥雞。」',
     story:'結案、盤點、跑年終，三餐都在外面解決。等回過神，才發現已經好幾天沒好好吃一盤菜。',
     tips:['便當配菜挑三樣以上蔬菜','主菜選滷、蒸、烤，少點炸物','超商多加一份蔬菜或無糖豆漿'],
-    fit:['out'], fitText:'營養師推薦選<br><b>外食族組</b>　大餐救援包＋苦瓜' },
+    pains:[['🍱','蔬菜吃太少'],['🍟','炸物、重口味'],['⏰','三餐不定時']], fit:['out'], fitText:'營養師推薦選<br><b>外食族組</b>　大餐救援包＋苦瓜' },
   { k:'biz', when:'尾牙・春酒', title:'應酬｜敬酒一輪接一輪',
     quote:'「來，這杯一定要乾！」',
     story:'尾牙、春酒、客戶飯局一場接一場，熱炒配啤酒，回到家都過了午夜，隔天還要準時上班。',
     tips:['喝酒前先吃點東西墊胃','酒和水交替著喝','熱炒優先選清炒、少選三杯和炸物'],
-    fit:['biz'], fitText:'營養師推薦選<br><b>應酬組</b>　大餐救援包＋薑黃' },
+    pains:[['🍺','酒一輪接一輪'],['🔥','熱炒重油重鹹'],['🌙','散場已過午夜']], fit:['biz'], fitText:'營養師推薦選<br><b>應酬組</b>　大餐救援包＋薑黃' },
   { k:'cny', when:'除夕～初五', title:'年節｜從圍爐吃到開工',
     quote:'「多吃一點，難得回來！」',
     story:'除夕圍爐、初二回娘家、拜年走春，年菜一道比一道豐盛，客廳桌上的糖果瓜子永遠補不完。',
     tips:['年菜照「水、肉、菜、飯、果」的順序夾，肉選不帶皮的','零食倒在小碟子，不整包拿','每天找時間出門走一走'],
-    fit:['cny','cnyfam'], fitText:'營養師推薦選<br><b>年節組</b>；全家一起用選 <b>年節家庭組</b>' },
+    pains:[['🍖','年菜大魚大肉'],['🍬','零食瓜子不離手'],['👨‍👩‍👧','全家連吃好幾天']], fit:['cny','cnyfam'], fitText:'營養師推薦選<br><b>年節組</b>；全家一起用選 <b>年節家庭組</b>' },
 ];
 
 /* 勾選的飯局 → 歸到哪個情境 */
@@ -268,7 +274,7 @@ document.getElementById('scenes').innerHTML = SCENES.map(s=>`
     <div class="body">
       <div class="story"><q>${s.quote.replace(/[「」]/g,'')}</q>${s.story}</div>
       <div class="tips"><h4>營養師小叮嚀</h4><ul>${s.tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>
-      <div class="fit">${s.fit.map(id=>`<img src="${byId(id).img}" alt="${byId(id).name}">`).join('')}<div class="t">${s.fitText}</div></div>
+      <div class="fit">${s.fit.map(id=>`<img src="${byId(id).img}" alt="${byId(id).name}">`).join('')}<div class="t">${s.fitText}<div class="pains"><span class="lb">這個局的難題</span>${s.pains.map(([i,t])=>`<span class="pain"><i>${i}</i>${t}</span>`).join('')}</div></div></div>
     </div>
   </article>`).join('');
 
